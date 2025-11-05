@@ -1,0 +1,33 @@
+{% extends "base.html" %} 
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="text-center mb-4">🖼️ Descripción de Imágenes y OCR</h2>
+
+  <form method="POST" enctype="multipart/form-data" class="text-center">
+    <input
+      type="file"
+      name="file"
+      accept="image/*"
+      class="form-control mb-3"
+      required
+    />
+    <button type="submit" class="btn btn-primary">Analizar Imagen</button>
+  </form>
+
+  {% if image_base64 %}
+  <div class="text-center mt-4">
+    <img
+      src="data:image/jpeg;base64,{{ image_base64 }}"
+      class="img-fluid rounded shadow-sm"
+      style="max-height: 400px"
+    />
+  </div>
+  {% endif %} 
+
+  {% if result %}
+  <div class="alert alert-info mt-4 white-space-pre-line">
+    <pre style="white-space: pre-wrap">{{ result }}</pre>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

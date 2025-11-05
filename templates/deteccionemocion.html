@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="text-center mb-4">📝 Detección de Emociones en Texto</h2>
+
+  <form method="POST" class="text-center mb-3">
+    <textarea
+      name="user_text"
+      class="form-control mb-3"
+      rows="5"
+      placeholder="Escribe tu texto aquí..."
+      required
+    ></textarea>
+    <button type="submit" class="btn btn-primary">Analizar Emociones</button>
+  </form>
+
+  {% if result %}
+  <div class="alert alert-info mt-4 white-space-pre-line">
+    <pre style="white-space: pre-wrap">{{ result }}</pre>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
